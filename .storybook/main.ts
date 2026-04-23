@@ -1,0 +1,13 @@
+import type { StorybookConfig } from "@storybook/nextjs-vite";
+
+const config: StorybookConfig = {
+  stories: ["../app/components/**/*.stories.@(ts|tsx|js|jsx|mdx)"],
+  addons: ["@storybook/addon-essentials", "@storybook/addon-a11y"],
+  framework: {
+    name: "@storybook/nextjs-vite",
+    options: {},
+  },
+  staticDirs: ["../public"],
+};
+
+export default config;
