@@ -1,0 +1,60 @@
+{
+  "skill_name": "draft-to-storybook",
+  "evals": [
+    {
+      "id": 0,
+      "name": "login-form-no-system",
+      "prompt": "PM pushed the draft of our auth flow here: /Users/ijeongmin/figma/skills/draft-to-storybook-workspace/fixtures/login-form-draft. There's no design system yet — everything is hardcoded Tailwind arbitrary values. Set up a token-based design system and an Atomic-design Storybook so designers can take it from here via Claude Code. Go ahead and modify the repo in place (don't worry about pushing anywhere — I'll review locally).",
+      "files": [],
+      "expected_output": "Primitive + semantic token files, .storybook/ config, Atoms (Button, Input, Label), FormField molecule, Foundations stories, DESIGN_SYSTEM.md, no motion tokens.",
+      "assertions": [
+        {"text": "Primitive token file exists (e.g. tokens/primitive.ts/json or tailwind.config with theme.extend populated)", "category": "file_presence"},
+        {"text": "Semantic token file exists separately from primitives (e.g. tokens/semantic.ts or :root CSS vars referencing primitives)", "category": "file_presence"},
+        {"text": ".storybook/main.* exists and registers a stories glob", "category": "file_presence"},
+        {"text": "At least one Atom component with a co-located .stories.tsx exists (Button, Input, or Label)", "category": "file_presence"},
+        {"text": "At least one Molecule component (FormField or similar) with a co-located .stories.tsx exists", "category": "file_presence"},
+        {"text": "Foundations/ stories exist that render tokens visually (color swatches or scale rulers)", "category": "file_presence"},
+        {"text": "DESIGN_SYSTEM.md exists at the repo root", "category": "file_presence"},
+        {"text": "No motion/animation tokens were emitted (out of scope)", "category": "scope_discipline"},
+        {"text": "New component files reference semantic tokens, not raw hex values", "category": "token_discipline"},
+        {"text": "Semantic layer points at primitives (not at raw hex) where checkable", "category": "token_discipline"}
+      ]
+    },
+    {
+      "id": 1,
+      "name": "dashboard-partial-system",
+      "prompt": "Dashboard first pass is at /Users/ijeongmin/figma/skills/draft-to-storybook-workspace/fixtures/dashboard-draft. There's a partial theme file (src/theme/theme.ts) with a few brand colors, but most values are hardcoded in the CSS module, and there's no Storybook. Extend what's there — don't rename the existing brand colors — build out tokens + Atomic components + Storybook. The stack is React + CSS Modules + Vite (yarn).",
+      "files": [],
+      "expected_output": "Extended tokens that preserve existing brand colors, semantic layer, Atoms (Button, Input), Molecules (MetricCard, Card, StatusPill), Organism (DataTable), Storybook setup, Foundations stories, DESIGN_SYSTEM.md noting what was pre-existing.",
+      "assertions": [
+        {"text": "Existing theme colors (#2563eb primary, #1d4ed8 primaryHover, #dc2626 danger, #16a34a success) are preserved in the primitive or brand layer", "category": "preservation"},
+        {"text": "A semantic token layer exists and references primitives (not raw hex)", "category": "token_discipline"},
+        {"text": ".storybook/main.* exists", "category": "file_presence"},
+        {"text": "At least one Molecule component exists (MetricCard, Card, or StatusPill) with stories", "category": "file_presence"},
+        {"text": "At least one Organism component exists (DataTable or PageHeader) with stories", "category": "file_presence"},
+        {"text": "Foundations stories render tokens visually", "category": "file_presence"},
+        {"text": "DESIGN_SYSTEM.md exists and explicitly notes what design-system pieces already existed before the pass", "category": "handoff_quality"},
+        {"text": "No motion tokens were emitted", "category": "scope_discipline"},
+        {"text": "The package manager used in emitted commands is yarn (matching the lockfile in the repo)", "category": "stack_match"}
+      ]
+    },
+    {
+      "id": 2,
+      "name": "job-listing-repeated-patterns",
+      "prompt": "/Users/ijeongmin/figma/skills/draft-to-storybook-workspace/fixtures/listing-feed-draft is a draft job-board page. Lots of repeated patterns — filter chips, tag pills, the job card row, pagination buttons. No tokens, no component extraction. Build a token-based design system and Atomic components in Storybook so the designer can iterate from there.",
+      "files": [],
+      "expected_output": "Tokens (neutral + brand scales driven from observed stone/orange palette), Atoms (Button, Input, Tag/Pill, Avatar), Molecules (JobCard, SearchBar, FilterChipGroup, Pagination), possibly Organism (ListingHeader), Storybook setup, Foundations stories, DESIGN_SYSTEM.md.",
+      "assertions": [
+        {"text": "Primitive + semantic token layers both exist", "category": "file_presence"},
+        {"text": ".storybook/main.* exists", "category": "file_presence"},
+        {"text": "A Tag or Pill atom exists (since tag pills are repeated across job cards)", "category": "component_discipline"},
+        {"text": "A JobCard or ListItem molecule with stories exists", "category": "component_discipline"},
+        {"text": "Total emitted components are between 6 and 20 (not over-promoted, not sparse)", "category": "component_discipline"},
+        {"text": "Foundations stories render color swatches for the palette the draft actually uses (stone neutrals + orange brand), not a generic Tailwind-default palette", "category": "token_discipline"},
+        {"text": "DESIGN_SYSTEM.md exists with component inventory and token tables", "category": "handoff_quality"},
+        {"text": "No motion tokens were emitted", "category": "scope_discipline"},
+        {"text": "At least one component file references semantic tokens instead of hex literals", "category": "token_discipline"}
+      ]
+    }
+  ]
+}
